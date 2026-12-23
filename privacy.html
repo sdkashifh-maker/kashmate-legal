@@ -1,49 +1,58 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KashMate UAE — Privacy Policy &amp; Terms of Use</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.65; }
-    h1, h2 { color: #064e3b; }
-    .badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #10b981; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KashMate UAE – Privacy Policy</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#1a1a1a}h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}code{background:#f2f2f2;padding:0 4px;border-radius:4px}</style>
 </head>
 <body>
-  <span class="badge">Zero Bank Login · On-Device First · UAE PDPL Aligned</span>
-  <h1>KashMate UAE — Privacy Policy &amp; Terms of Use</h1>
-  <p><strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Jurisdiction:</strong> United Arab Emirates</p>
+<h1>KashMate UAE – Privacy Policy</h1>
+<p>This policy follows the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021). It applies to the KashMate UAE app on iOS and Android.</p>
 
-  <div class="card">
-    <h2>1. Zero Bank Credentials &amp; On-Device Processing</h2>
-    <ul>
-      <li><strong>No Bank Logins:</strong> KashMate never asks for, stores, or accesses your bank username, password, OTPs, or Open Banking tokens.</li>
-      <li><strong>Statement &amp; SMS Parsing:</strong> Uploaded PDF/CSV bank statements and pasted bank SMS notifications are parsed locally on your device. Raw statement files and SMS texts are never uploaded to our servers.</li>
-      <li><strong>Voice Commands:</strong> KashMate never receives, uploads, or stores voice audio. On iPhone, speech recognition runs on-device; on Android, your device’s system speech recognition service (such as Speech Services by Google) may process audio according to your device settings.</li>
-    </ul>
-  </div>
+<h2>Guest Mode (default)</h2>
+<p>KashMate works fully as a guest: no account and no cloud backup. Your financial records (cards, transactions, balances, loans and recurring income) are saved on your phone first, encrypted with AES-256-GCM in a vault. The app still makes the public price lookups and anonymous counts described below.</p>
 
-  <h2>2. Guest Mode vs. Optional Cloud Sync</h2>
-  <ul>
-    <li><strong>Guest Mode:</strong> No account and no cloud sync. Your wallet, spending, and statements stay on your device, and merchants are recognised 100% on-device with no cloud AI fallback. Section 3 explains the one thing that can leave your phone.</li>
-    <li><strong>Signed-In Cloud Sync:</strong> If you sign in (Google, Apple, or Email), your wallet cards, swipes, friend splits, and portfolio figures are protected by your Sign-In account, encrypted in transit (TLS) and at rest, isolated per user via Row-Level Security (<code>auth.uid()</code>), and locked on-device with optional Face ID / Touch ID or a 4-digit PIN—no manual recovery codes required. Cloud Sync only backs up your vault: statement parsing and merchant matching still run 100% on-device.</li>
-  </ul>
+<h2>Signed-in Cloud Sync (optional)</h2>
+<p>Signing in (Email OTP, Apple or Google via Supabase Auth) turns on an encrypted cloud backup; signing out stops it. We receive your email address and, from Apple or Google, the basic profile they share, which can include your name. Only encrypted vault records are uploaded to the backup. It is hosted in the EU (Frankfurt, eu-central-1), protected in transit (TLS) and at rest and isolated per user by row-level security. Your encryption key is stored with your account so a new phone can restore your data, which means it is not hidden from the service operator.</p>
 
-  <h2>3. What Leaves Your Phone</h2>
-  <ul>
-    <li>We never sell user data or run third-party ad trackers.</li>
-    <li><strong>Zero cloud AI:</strong> Statement parsing, SMS parsing, and merchant categorisation run 100% on your device using a built-in UAE merchant dictionary. No statement, transaction, or merchant name is sent to any AI service, and there is no cloud AI fallback.</li>
-    <li><strong>Anonymous category votes:</strong> Only if you correct a merchant’s category while online, the app sends one anonymous vote to our server so the shared dictionary improves: the shop name and the category you chose, plus a random per-install ID (stored only as a one-way hash). Never amounts, dates, card digits, your name or account, or any other personal info; friend and reimbursement names are never included.</li>
-    <li>Public price lookups only query the product/merchant being checked, without your wallet or balances.</li>
-  </ul>
+<h2>Bank SMS Paste &amp; On-Device Categorisation</h2>
+<ul>
+<li><strong>Bank SMS Paste:</strong> parsed 100% locally on-device and never transmitted externally.</li>
+<li><strong>Statement &amp; merchant categorisation:</strong> transaction rows are parsed and categorised 100% on-device using a built-in UAE merchant dictionary. There is no cloud AI fallback, and no statement, transaction or merchant name is sent to any AI service.</li>
+<li><strong>Anonymous category votes:</strong> only if you correct a merchant&rsquo;s category while online, the app sends one anonymous vote to our server so the shared dictionary improves: the shop name and the category you chose, plus a random per-install ID (stored only as a one-way hash). Never amounts, dates, card digits, your name or account, or any other personal info; friend and reimbursement names are never included.</li>
+</ul>
+<p>PDF, CSV and Excel statement files are read on your device and are never uploaded to KashMate servers. The totals and purchases you confirm are saved in your encrypted vault, and in its encrypted backup if you sign in.</p>
 
-  <h2>4. Your Rights &amp; Data Deletion (UAE PDPL)</h2>
-  <p>In accordance with UAE Federal Decree-Law No. 45 of 2021 (PDPL), you may export your data or permanently erase all local and cloud records anytime via <strong>Settings &rarr; Reset / Delete Account &amp; Wipe Vault</strong>, or by contacting <a href="mailto:kashmate.support@gmail.com">kashmate.support@gmail.com</a>.</p>
+<h2>Anonymous usage events</h2>
+<p>The iOS and Android apps count four things: app opens, taps on apply links, Quick Tap use and Roast shares. Each count carries a random install ID that is not linked to your account, the date, the app version, whether the phone is an iPhone or Android and, for a link, the card and the part of the app it was tapped in. No spending data, names or contact details are included, and we use no advertising IDs or third-party trackers.</p>
+<p>You can turn this off at any time in Settings &rarr; Privacy &amp; Terms &rarr; &ldquo;Share anonymous usage&rdquo;. Deleting or resetting your data in the app (Delete all data, Delete account or Reset Local Vault) clears the vault on your phone, replaces the random install ID with a new one and keeps your on/off choice, so if you turned this off it stays off.</p>
 
-  <h2>5. Informational Disclaimer (Terms of Use)</h2>
-  <p>KashMate is an informational personal-finance utility providing estimated UAE credit card cashback, CBUAE 50% Debt Burden Ratio (DBR) indicators, and 2.5% Zakat estimates based on publicly available bank Key Fact Statements. KashMate does not provide regulated financial, tax, or legal advice and does not process payments or hold funds. Always verify final terms with your issuing bank.</p>
-  <p>Merchant categories are assigned automatically on your device, without cloud AI, and can be wrong. Please review them, as they affect your cashback estimates.</p>
+<h2>Public price lookups</h2>
+<p>To value your Portfolio, the app looks up public prices. Your holdings, amounts, balances and identity are never sent to the price services, but like any website a service the app contacts directly sees your IP address and that a lookup was made. If you are signed in, requests to our own server (such as gold and share prices, the card catalogue and category votes) carry your sign-in token; we do not save your account with those lookups or votes.</p>
+<ul>
+<li><strong>Shares:</strong> the ticker you look up or hold (for example &ldquo;DEWA&rdquo;) is sent to our server function, which reads Yahoo Finance; if that is unavailable, the app asks Yahoo Finance directly.</li>
+<li><strong>Crypto:</strong> CoinGecko, with the same fixed list of coins for everyone.</li>
+<li><strong>Gold and silver:</strong> our server function, which reads public UAE retail rates, or gold-api.com as the fallback.</li>
+<li><strong>Exchange rates:</strong> open.er-api.com, with the same request for everyone.</li>
+</ul>
+
+<h2>Voice (optional)</h2>
+<p>Voice uses your phone&rsquo;s own speech recognition (Apple&rsquo;s on iPhone, usually Google&rsquo;s or Samsung&rsquo;s on Android). The microphone is on only after you tap it, or, if you turn on Continuous log, when it reopens after a spoken turn for your answer or next expense. KashMate never uploads or saves audio or a transcript. On iPhone, speech is turned into text on the device. On Android, if no offline speech pack is available, your phone&rsquo;s own speech service (usually Google&rsquo;s or Samsung&rsquo;s) may process the audio online under its provider&rsquo;s privacy policy. We give that service only a fixed list of common words such as shop and bank names, never your cards or spending. You can always type instead.</p>
+
+<h2>Invites, card claims and reactions (optional, signed-in only)</h2>
+<ul>
+<li><strong>Invite codes:</strong> we store the code and the account IDs it links, when it was used, and when the invited account first added a card (no card details). The person who invited you sees only a count.</li>
+<li><strong>Card activation claims:</strong> we store your account ID, the card you chose, the claim&rsquo;s status and the bank&rsquo;s application reference, which is erased once the claim is decided. Never a card number, CVV, Emirates ID or IBAN.</li>
+<li><strong>Card and offer reactions:</strong> if you tap Helpful, Top pick or Check terms, we store that choice with your account ID. Other users see only totals.</li>
+<li><strong>Bonus KashMate Points:</strong> if we give your account a bonus, we store the amount, the reason and when it was claimed.</li>
+</ul>
+<p>These records are not part of your encrypted vault, so the service operator can read them. They are deleted when you delete your account.</p>
+
+<h2>What we never do</h2>
+<p>No Open Banking connections, no requests for bank logins, passwords or OTPs, no holding of cash or AED balances, no cash-out of KMP, and no selling of your data.</p>
+
+<h2>Your rights</h2>
+<p>You can export or delete your data at any time from the app (Privacy Centre), or contact kashmate.support@gmail.com.</p>
 </body>
 </html>
