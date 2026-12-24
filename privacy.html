@@ -14,7 +14,7 @@
 <p>KashMate works fully as a guest: no account and no cloud backup. Your financial records (cards, transactions, balances, loans and recurring income) are saved on your phone first, encrypted with AES-256-GCM in a vault. The app still makes the public price lookups and anonymous counts described below.</p>
 
 <h2>Signed-in Cloud Sync (optional)</h2>
-<p>Signing in (Email OTP, Apple or Google via Supabase Auth) turns on an encrypted cloud backup; signing out stops it. We receive your email address and, from Apple or Google, the basic profile they share, which can include your name. Only encrypted vault records are uploaded to the backup. It is hosted in the EU (Frankfurt, eu-central-1), protected in transit (TLS) and at rest and isolated per user by row-level security. Your encryption key is stored with your account so a new phone can restore your data, which means it is not hidden from the service operator.</p>
+<p>Signing in (Email OTP, Apple or Google via Supabase Auth) backs up your data to the cloud; signing out stops it. We receive your email address and, from Apple or Google, the basic profile they share, which can include your name. Only encrypted vault records are uploaded. The backup is hosted in the EU (Frankfurt, eu-central-1), protected in transit (TLS) and at rest, and isolated per user by row-level security. Your encryption key is stored with your account so a new phone can restore your data (no manual recovery keys), which means it is not hidden from the service operator.</p>
 
 <h2>Bank SMS Paste &amp; On-Device Categorisation</h2>
 <ul>
@@ -22,7 +22,7 @@
 <li><strong>Statement &amp; merchant categorisation:</strong> transaction rows are parsed and categorised 100% on-device using a built-in UAE merchant dictionary. There is no cloud AI fallback, and no statement, transaction or merchant name is sent to any AI service.</li>
 <li><strong>Anonymous category votes:</strong> only if you correct a merchant&rsquo;s category while online, the app sends one anonymous vote to our server so the shared dictionary improves: the shop name and the category you chose, plus a random per-install ID (stored only as a one-way hash). Never amounts, dates, card digits, your name or account, or any other personal info; friend and reimbursement names are never included.</li>
 </ul>
-<p>PDF, CSV and Excel statement files are read on your device and are never uploaded to KashMate servers. The totals and purchases you confirm are saved in your encrypted vault, and in its encrypted backup if you sign in.</p>
+<p>PDF, CSV and Excel statement files are read on your device and are never uploaded to KashMate servers. The totals and purchases you confirm are saved in your encrypted vault, and in your cloud backup if you sign in.</p>
 
 <h2>Anonymous usage events</h2>
 <p>The iOS and Android apps count four things: app opens, taps on apply links, Quick Tap use and Roast shares. Each count carries a random install ID that is not linked to your account, the date, the app version, whether the phone is an iPhone or Android and, for a link, the card and the part of the app it was tapped in. No spending data, names or contact details are included, and we use no advertising IDs or third-party trackers.</p>
@@ -38,7 +38,7 @@
 </ul>
 
 <h2>Voice (optional)</h2>
-<p>Voice uses your phone&rsquo;s own speech recognition (Apple&rsquo;s on iPhone, usually Google&rsquo;s or Samsung&rsquo;s on Android). The microphone is on only after you tap it. KashMate never uploads or saves audio or a transcript. On iPhone, speech is turned into text on the device. On Android, if no offline speech pack is available, your phone&rsquo;s own speech service (usually Google&rsquo;s or Samsung&rsquo;s) may process the audio online under its provider&rsquo;s privacy policy. We give that service only a fixed list of common words such as shop and bank names, never your cards or spending. You can always type instead.</p>
+<p>Voice uses your phone&rsquo;s own speech recognition (Apple&rsquo;s on iPhone, usually Google&rsquo;s or Samsung&rsquo;s on Android). The microphone turns on when you tap it. After you speak an expense, KashMate reads it back aloud (or asks for a missing amount or category), then turns the microphone on again for your answer. An expense is logged only when you say yes or tap &ldquo;Yes, log&rdquo;. If you say no, or say nothing for about 6 seconds, it is not logged and the microphone turns off. Closing Voice or leaving the app also turns it off. If you type instead, nothing is read aloud and the microphone stays off. KashMate never uploads or saves audio or a transcript. On iPhone, speech is turned into text on the device. On Android, if no offline speech pack is available, your phone&rsquo;s own speech service (usually Google&rsquo;s or Samsung&rsquo;s) may process the audio online under its provider&rsquo;s privacy policy. We give that service only a fixed list of common words such as shop and bank names, never your cards or spending. You can always type instead.</p>
 
 <h2>Invites, card claims and reactions (optional, signed-in only)</h2>
 <ul>
