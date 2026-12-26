@@ -9,12 +9,17 @@
 <body>
 <h1>KashMate UAE – Privacy Policy</h1>
 <p>This policy follows the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021). It applies to the KashMate UAE app on iOS and Android.</p>
+<p>Last updated: 26 December 2026.</p>
+
+<h2>Who we are</h2>
+<p>KashMate UAE is an independent cashback calculator and personal expense tracker. It is not a bank, lender or payment service. It is not affiliated with or endorsed by any bank or card issuer; names and logos belong to their owners. For any privacy question, contact <a href="mailto:kashmate.support@gmail.com">kashmate.support@gmail.com</a>.</p>
 
 <h2>Guest Mode (default)</h2>
-<p>KashMate works fully as a guest: no account and no cloud backup. Your financial records (cards, transactions, balances, loans and recurring income) are saved on your phone first, encrypted with AES-256-GCM in a vault. The app still makes the public price lookups and anonymous counts described below.</p>
+<p>KashMate works fully as a guest: no account and no cloud backup. Your financial records (cards, transactions, balances, loans and recurring income) are saved on your phone first, encrypted with AES-256-GCM in a vault. The app still makes the public price lookups, update checks and anonymous counts described below.</p>
+<p>Your nickname, layout and alert settings and KashMate Points stay on your phone and are never uploaded. Your nickname also appears on a bill card if you choose to share one.</p>
 
 <h2>Signed-in Cloud Sync (optional)</h2>
-<p>Signing in (Email OTP, Apple or Google via Supabase Auth) backs up your data to the cloud; signing out stops it. We receive your email address and, from Apple or Google, the basic profile they share, which can include your name. Only encrypted vault records are uploaded. The backup is hosted in the EU (Frankfurt, eu-central-1), protected in transit (TLS) and at rest, and isolated per user by row-level security. Your encryption key is stored with your account so a new phone can restore your data (no manual recovery keys), which means it is not hidden from the service operator.</p>
+<p>Signing in (Email OTP, Apple or Google via Supabase Auth) backs up your data to the cloud; signing out stops it. We receive your email address, give your account a user ID and, from Apple or Google, the basic profile they share, which can include your name. Our hosting provider, Supabase, also keeps standard sign-in records (time, IP address and device type). Your cards, spending, profile and Portfolio are uploaded only as encrypted vault records. The backup is hosted in the EU (Frankfurt, eu-central-1), protected in transit (TLS) and at rest, and isolated per user by row-level security. Your encryption key is stored with your account so a new phone can restore your data (no manual recovery keys), which means it is not hidden from the service operator.</p>
 
 <h2>Bank SMS Paste &amp; On-Device Categorisation</h2>
 <ul>
@@ -38,7 +43,7 @@
 </ul>
 
 <h2>Voice (optional)</h2>
-<p>Voice uses your phone&rsquo;s own speech recognition (Apple&rsquo;s on iPhone, usually Google&rsquo;s or Samsung&rsquo;s on Android). The microphone turns on when you tap it. After you speak an expense, KashMate reads it back aloud (or asks for a missing amount or category), then turns the microphone on again for your answer. An expense is logged only when you say yes or tap &ldquo;Yes, log&rdquo;. If you say no, or say nothing for about 6 seconds, it is not logged and the microphone turns off. Closing Voice or leaving the app also turns it off. If you type instead, nothing is read aloud and the microphone stays off. KashMate never uploads or saves audio or a transcript. On iPhone, speech is turned into text on the device. On Android, if no offline speech pack is available, your phone&rsquo;s own speech service (usually Google&rsquo;s or Samsung&rsquo;s) may process the audio online under its provider&rsquo;s privacy policy. We give that service only a fixed list of common words such as shop and bank names, never your cards or spending. You can always type instead.</p>
+<p>Voice uses your phone&rsquo;s own speech recognition (Apple&rsquo;s on iPhone, usually Google&rsquo;s or Samsung&rsquo;s on Android). The microphone turns on when you tap it. After you speak an expense, KashMate reads it back aloud (or asks for a missing amount or category), then turns the microphone on again for your answer. An expense is logged only when you say yes or tap &ldquo;Yes, log&rdquo;. If you say no, or say nothing for about 3.5 seconds, it is not logged and the microphone turns off. Closing Voice or leaving the app also turns it off. If you type instead, nothing is read aloud and the microphone stays off. KashMate never uploads or saves audio or a transcript. On iPhone, speech is turned into text on the device. On Android, if no offline speech pack is available, your phone&rsquo;s own speech service (usually Google&rsquo;s or Samsung&rsquo;s) may process the audio online under its provider&rsquo;s privacy policy. We give that service only a fixed list of common words such as shop and bank names, never your cards or spending. You can always type instead.</p>
 
 <h2>Invites, card claims and reactions (optional, signed-in only)</h2>
 <ul>
@@ -49,10 +54,33 @@
 </ul>
 <p>These records are not part of your encrypted vault, so the service operator can read them. They are deleted when you delete your account.</p>
 
+<h2>Sharing and calendar</h2>
+<p>An image or text leaves your phone only when you tap Share and pick an app.</p>
+<ul>
+<li><strong>Bill cards (Who&rsquo;s paying?):</strong> show the amounts, the card&rsquo;s name and the payer: your nickname, or the friend&rsquo;s nickname you typed. Friends&rsquo; nicknames typed there are never saved or uploaded.</li>
+<li><strong>Take / Give receipts:</strong> show the name and note you typed, with bank names and card numbers removed. That name and note are kept in your encrypted vault, and in your cloud backup if you sign in.</li>
+<li><strong>Add to Calendar:</strong> hands that day&rsquo;s card names, categories and amounts to the calendar you choose. Google Calendar receives them in the link; Apple Calendar only if you paste them.</li>
+</ul>
+
+<h2>Reminders and app lock</h2>
+<p>Reminders are worked out and scheduled on your phone as local notifications. We have no push server and never ask for a push token. Face ID, Touch ID or fingerprint unlock is done by your phone: KashMate only learns whether it succeeded. A PIN is stored only on your phone, as a salted hash.</p>
+
+<h2>App updates</h2>
+<p>When it opens, the app asks Expo&rsquo;s update service (u.expo.dev) whether a fix is available. The request carries a random install ID made by Expo&rsquo;s software, whether the phone is an iPhone or Android, the app version and which update is installed (or failed to start). It never includes your data or account. Like any website, Expo sees your IP address.</p>
+
 <h2>What we never do</h2>
 <p>No Open Banking connections, no requests for bank logins, passwords or OTPs, no holding of cash or AED balances, no cash-out of KMP, and no selling of your data.</p>
 
-<h2>Your rights</h2>
-<p>You can export or delete your data at any time from the app (Privacy Centre), or contact kashmate.support@gmail.com.</p>
+<h2>Deleting your account and data</h2>
+<ul>
+<li><strong>Delete account</strong> (menu &rarr; Security &amp; privacy &rarr; Privacy centre): permanently deletes your sign-in account, encrypted cloud backup, invite codes, claims, reactions and bonus records from our server, then everything stored on your phone. If the server can&rsquo;t finish, the app tells you and your phone&rsquo;s data stays.</li>
+<li><strong>Delete all data:</strong> clears your phone and signs you out. KashMate Points and your Weekly Streak stay on the phone, and any cloud backup and account stay until you delete the account.</li>
+<li>Signing out stops the backup but does not delete it.</li>
+<li>Anonymous counts and category votes already sent are kept: they carry no account, so we can&rsquo;t tell which ones were yours.</li>
+</ul>
+<p>We keep your account and cloud backup until you delete them.</p>
+
+<h2>Your rights and contact</h2>
+<p>You can export or delete your data at any time from the app (Privacy Centre). You can also ask for a copy or a correction, or withdraw your consent, by writing to <a href="mailto:kashmate.support@gmail.com">kashmate.support@gmail.com</a>.</p>
 </body>
 </html>
