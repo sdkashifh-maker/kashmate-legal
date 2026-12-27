@@ -24,7 +24,7 @@
   body { font: 16px/1.6 system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
   .container { max-width: 640px; margin: 0 auto; padding: 24px 20px; flex: 1; }
   header { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-  .emblem { width: 44px; height: 44px; display: block; }
+  .emblem { width: 44px; height: 44px; background: var(--emerald); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; font-size: 22px; letter-spacing: -1px; }
   .wordmark { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
   .wordmark span.kash { color: var(--ink); }
   .wordmark span.mate { color: var(--emerald); }
@@ -57,7 +57,7 @@
 
 <div class="container">
   <header>
-    <svg class="emblem" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#1F4E3D" d="M512 0C870.4 0 1024 153.6 1024 512C1024 870.4 870.4 1024 512 1024C153.6 1024 0 870.4 0 512C0 153.6 153.6 0 512 0Z"/><g transform="rotate(-12 514 522.5)"><rect x="125" y="267" width="778" height="511" rx="70.5" fill="#2F6B54"/><rect x="125" y="527" width="778" height="46" fill="#1F4E3D"/></g><g stroke-width="112.5" stroke-linecap="round"><path stroke="#E3B23C" d="M343 498L681 771"/><path stroke="#FAF7F0" d="M343 264L343 771"/><path stroke="#FAF7F0" d="M343 543.5L664 253"/></g></svg>
+    <div class="emblem">K</div>
     <div class="wordmark"><span class="kash">Kash</span><span class="mate">Mate</span></div>
   </header>
 
