@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KashMate Daily Challenge</title>
+
+<!-- Open Graph -->
+<meta property="og:title" content="KashMate Daily Challenge" />
+<meta property="og:description" content="Test your UAE smart-money knowledge. Daily quiz, streak tracking, and cashback tips — all in KashMate." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://kashmate.ae/challenge.html" />
+<meta property="og:image" content="https://kashmate.ae/og-challenge.png" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="KashMate Daily Challenge" />
+<meta name="twitter:description" content="Test your UAE smart-money knowledge. Daily quiz, streak tracking, and cashback tips — all in KashMate." />
+<meta name="twitter:image" content="https://kashmate.ae/og-challenge.png" />
+
+<style>
+  :root { --emerald: #0F6E56; --emerald-light: #E6F5F0; --ink: #0F172A; --muted: #475569; --bg: #FAFAF8; --border: #E2E8F0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 16px/1.6 system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+  .container { max-width: 640px; margin: 0 auto; padding: 24px 20px; flex: 1; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+  .emblem { width: 44px; height: 44px; display: block; }
+  .wordmark { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
+  .wordmark span.kash { color: var(--ink); }
+  .wordmark span.mate { color: var(--emerald); }
+  .hero { background: var(--emerald); border-radius: 16px; padding: 24px; color: #fff; margin-bottom: 24px; }
+  .hero-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.8px; opacity: 0.85; margin-bottom: 8px; text-transform: uppercase; }
+  .streak-line { font-size: 32px; font-weight: 900; margin-bottom: 4px; }
+  .kmp-line { font-size: 16px; font-weight: 700; opacity: 0.9; }
+  .question-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+  .q-label { font-size: 11px; font-weight: 800; color: var(--emerald); letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 10px; }
+  .q-text { font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--ink); margin-bottom: 16px; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option { background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: default; }
+  .option.correct { border-color: var(--emerald); background: var(--emerald-light); font-weight: 700; color: var(--emerald); }
+  .explanation { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.5; background: var(--emerald-light); border-radius: 8px; padding: 12px; }
+  .download-section { text-align: center; margin-bottom: 24px; }
+  .download-title { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .badge-btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; border-radius: 10px; padding: 12px 20px; font-size: 14px; font-weight: 700; min-width: 160px; text-align: center; transition: opacity 0.15s; }
+  .badge-btn:hover { opacity: 0.85; }
+  .badge-btn .store-sub { display: block; font-size: 10px; font-weight: 500; opacity: 0.8; margin-bottom: 2px; }
+  .soon-notice { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  footer { border-top: 1px solid var(--border); padding: 20px; text-align: center; }
+  .footer-links { display: flex; gap: 16px; justify-content: center; margin-bottom: 8px; }
+  .footer-links a { color: var(--emerald); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .footer-links a:hover { text-decoration: underline; }
+  .footer-disclaimer { font-size: 11px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <svg class="emblem" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="#1F4E3D" d="M512 0C870.4 0 1024 153.6 1024 512C1024 870.4 870.4 1024 512 1024C153.6 1024 0 870.4 0 512C0 153.6 153.6 0 512 0Z"/><g transform="rotate(-12 514 522.5)"><rect x="125" y="267" width="778" height="511" rx="70.5" fill="#2F6B54"/><rect x="125" y="527" width="778" height="46" fill="#1F4E3D"/></g><g stroke-width="112.5" stroke-linecap="round"><path stroke="#E3B23C" d="M343 498L681 771"/><path stroke="#FAF7F0" d="M343 264L343 771"/><path stroke="#FAF7F0" d="M343 543.5L664 253"/></g></svg>
+    <div class="wordmark"><span class="kash">Kash</span><span class="mate">Mate</span></div>
+  </header>
+
+  <!-- Streak hero — hydrated safely from query params -->
+  <div class="hero" id="heroSection">
+    <div class="hero-eyebrow">🔥 Daily Challenge</div>
+    <div class="streak-line" id="streakLine">Start your streak today</div>
+    <div class="kmp-line" id="kmpLine">Earn KashMate Points with every correct answer</div>
+  </div>
+
+  <!-- Sample UAE smart-money teaser question -->
+  <div class="question-card">
+    <div class="q-label">📚 Sample UAE Money Question</div>
+    <div class="q-text">Which UAE credit card category typically earns the highest cashback rate on supermarket purchases in 2025?</div>
+    <div class="options">
+      <div class="option">Travel</div>
+      <div class="option">Entertainment</div>
+      <div class="option correct">✓ Groceries</div>
+      <div class="option">Dining</div>
+    </div>
+    <div class="explanation">
+      Many UAE cards (e.g. ADIB Cashback, Mashreq Cashback, SIB Cashback) offer their highest cashback rate — often 5–10% — on groceries, making a dedicated grocery card one of the highest-value swaps for everyday UAE spending.
+    </div>
+  </div>
+
+  <!-- App download -->
+  <div class="download-section">
+    <div class="download-title">Can you beat the streak? Download KashMate free.</div>
+    <div class="badges" id="badgesRow">
+      <!-- Buttons injected by script below once APP_STORE_URL / PLAY_STORE_URL are set -->
+    </div>
+    <p class="soon-notice" id="soonNotice"></p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="/privacy.html">Privacy Policy</a>
+  </div>
+  <p class="footer-disclaimer">
+    Informational &amp; educational only — not financial advice.<br />
+    KashMate is not a bank or licensed financial institution. Card rates are for general guidance only; always verify with your issuing bank.
+  </p>
+</footer>
+
+<script>
+  // ── App Store / Google Play constants ──────────────────────────────────────
+  // Replace '#' with the real store URLs once the app is live.
+  var APP_STORE_URL  = '#';
+  var PLAY_STORE_URL = '#';
+
+  // ── Safe query-param hydration (textContent only, never innerHTML) ─────────
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var streak = parseInt(params.get('streak') || '0', 10);
+    var kmp    = parseInt(params.get('kmp')    || '0', 10);
+
+    if (streak > 0) {
+      var streakEl = document.getElementById('streakLine');
+      if (streakEl) streakEl.textContent = '\uD83D\uDD25 ' + streak + '-Day Streak — impressive!';
+    }
+    if (kmp > 0) {
+      var kmpEl = document.getElementById('kmpLine');
+      if (kmpEl) kmpEl.textContent = '+' + kmp + ' KMP earned \u00B7 keep it going!';
+    }
+
+    // ── App store badges ──────────────────────────────────────────────────────
+    var badgesRow  = document.getElementById('badgesRow');
+    var soonNotice = document.getElementById('soonNotice');
+    var hasStore   = APP_STORE_URL !== '#' || PLAY_STORE_URL !== '#';
+
+    if (!hasStore) {
+      if (soonNotice) soonNotice.textContent = 'Launching soon on iOS \u0026 Android';
+    } else {
+      if (APP_STORE_URL !== '#' && badgesRow) {
+        var aBtn = document.createElement('a');
+        aBtn.href      = APP_STORE_URL;
+        aBtn.className = 'badge-btn';
+        aBtn.rel       = 'noopener noreferrer';
+        var sub = document.createElement('span');
+        sub.className  = 'store-sub';
+        sub.textContent = 'Download on the';
+        aBtn.appendChild(sub);
+        aBtn.appendChild(document.createTextNode('App Store'));
+        badgesRow.appendChild(aBtn);
+      }
+      if (PLAY_STORE_URL !== '#' && badgesRow) {
+        var gBtn = document.createElement('a');
+        gBtn.href      = PLAY_STORE_URL;
+        gBtn.className = 'badge-btn';
+        gBtn.rel       = 'noopener noreferrer';
+        var gSub = document.createElement('span');
+        gSub.className  = 'store-sub';
+        gSub.textContent = 'Get it on';
+        gBtn.appendChild(gSub);
+        gBtn.appendChild(document.createTextNode('Google Play'));
+        badgesRow.appendChild(gBtn);
+      }
+    }
+  })();
+</script>
+</body>
+</html>
