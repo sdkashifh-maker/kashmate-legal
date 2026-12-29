@@ -1,49 +1,262 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KashMate UAE — Privacy Policy &amp; Terms of Use</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KashMate UAE — Find the UAE Credit Card That Pays You Back the Most</title>
+  <meta name="description" content="Compare UAE credit cards, split your monthly spending, track cashback caps, and see estimated rewards—with zero bank logins required." />
+  <link rel="canonical" href="https://kashmate.ae" />
+  <meta property="og:title" content="KashMate UAE — Smart UAE Credit Card Rewards Optimizer" />
+  <meta property="og:description" content="Compare UAE cashback and points cards, split spending across your wallet, and track monthly reward caps. Zero bank logins." />
+  <meta property="og:url" content="https://kashmate.ae" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #0f172a; line-height: 1.65; }
-    h1, h2 { color: #064e3b; }
-    .badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #10b981; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+    :root {
+      --emerald: #064e3b;
+      --emerald-mid: #047857;
+      --emerald-light: #ecfdf5;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--emerald); text-decoration: none; }
+    .logo-badge {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--emerald); color: #fcd34d;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem; border: 1.5px solid #d97706;
+    }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--emerald); }
+    .hero { padding: 56px 0 44px; text-align: center; }
+    .pill {
+      display: inline-block; background: var(--emerald-light); color: var(--emerald);
+      border: 1px solid #a7f3d0; padding: 5px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1.18; color: var(--emerald); margin-bottom: 16px; letter-spacing: -0.02em; }
+    .hero p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .store-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 14px; }
+    .store-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 20px; border-radius: 10px;
+      background: #f9fafb; border: 1px solid var(--border);
+      color: var(--text); font-weight: 600; font-size: 0.92rem;
+    }
+    .store-pill span.tag {
+      background: var(--gold-bg); color: var(--gold);
+      font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 700;
+    }
+    .trust-line { font-size: 0.88rem; color: var(--emerald-mid); font-weight: 600; margin-top: 10px; }
+    section { padding: 40px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.45rem; color: var(--emerald); margin-bottom: 20px; text-align: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: #ffffff; }
+    .step-num {
+      display: inline-block; background: var(--emerald); color: #fff;
+      width: 26px; height: 26px; border-radius: 50%; text-align: center;
+      line-height: 26px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--text); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .story-box {
+      max-width: 720px; margin: 0 auto; background: #f9fafb;
+      border: 1px solid var(--border); border-left: 4px solid var(--emerald);
+      border-radius: 12px; padding: 26px 28px;
+    }
+    .story-box p { font-size: 0.96rem; color: var(--text); margin-bottom: 14px; }
+    .story-box p:last-child { margin-bottom: 0; }
+    .story-list { margin: 12px 0 16px 20px; color: var(--muted); font-size: 0.94rem; }
+    .story-list li { margin-bottom: 6px; }
+    .story-highlight { color: var(--emerald); font-weight: 600; }
+    .preview-box {
+      max-width: 440px; margin: 0 auto; border: 1px solid #a7f3d0;
+      background: var(--emerald-light); border-radius: 16px; padding: 22px;
+    }
+    .preview-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .preview-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald); font-weight: 700; }
+    .preview-metric { font-size: 1.55rem; font-weight: 800; color: var(--emerald); margin-bottom: 4px; }
+    .preview-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .preview-row {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; display: flex; justify-content: space-between;
+      font-size: 0.88rem; margin-bottom: 8px;
+    }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    details p { margin-top: 8px; font-size: 0.92rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 44px;
+      font-size: 0.85rem; color: var(--muted); text-align: center;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 14px; }
+    .footer-links a { color: var(--emerald); text-decoration: none; font-weight: 500; }
+    .disclaimer { max-width: 680px; margin: 0 auto; font-size: 0.8rem; color: #6b7280; }
   </style>
 </head>
 <body>
-  <span class="badge">Zero Bank Login · On-Device First · UAE PDPL Aligned</span>
-  <h1>KashMate UAE — Privacy Policy &amp; Terms of Use</h1>
-  <p><strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Jurisdiction:</strong> United Arab Emirates</p>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">
+        <span class="logo-badge">K</span>
+        <span>KashMate UAE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#story">Why KashMate</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
 
-  <div class="card">
-    <h2>1. Zero Bank Credentials &amp; On-Device Processing</h2>
-    <ul>
-      <li><strong>No Bank Logins:</strong> KashMate never asks for, stores, or accesses your bank username, password, OTPs, or Open Banking tokens.</li>
-      <li><strong>Statement &amp; SMS Parsing:</strong> Uploaded PDF/CSV bank statements and pasted bank SMS notifications are parsed locally on your device. Raw statement files and SMS texts are never uploaded to our servers.</li>
-      <li><strong>Voice Commands:</strong> KashMate never receives, uploads, or stores voice audio. On iPhone, speech recognition runs on-device; on Android, your device’s system speech recognition service (such as Speech Services by Google) may process audio according to your device settings.</li>
-    </ul>
-  </div>
+  <main class="container">
+    <div class="hero">
+      <div class="pill">Built for UAE Credit Cardholders • Make Every Dirham Work Harder</div>
+      <h1>Find the UAE credit card that pays you back the most.</h1>
+      <p>Compare UAE cashback and points cards, split your monthly spending across your wallet, and see what you could earn—based on published bank terms.</p>
+      <div class="store-badges">
+        <div class="store-pill">App Store (iOS) <span class="tag">In Review</span></div>
+        <div class="store-pill">Google Play (Android) <span class="tag">In Review</span></div>
+      </div>
+      <div class="trust-line">Zero bank logins required • Figures are estimates from published bank terms</div>
+    </div>
 
-  <h2>2. Guest Mode vs. Optional Cloud Sync</h2>
-  <ul>
-    <li><strong>Guest Mode:</strong> No account and no cloud sync. Your wallet, spending, and statements stay on your device, and merchants are recognised 100% on-device with no cloud AI fallback. Section 3 explains the one thing that can leave your phone.</li>
-    <li><strong>Signed-In Cloud Sync:</strong> If you sign in (Google, Apple, or Email), your wallet cards, swipes, friend splits, and portfolio figures are protected by your Sign-In account, encrypted in transit (TLS) and at rest, isolated per user via Row-Level Security (<code>auth.uid()</code>), and locked on-device with optional Face ID / Touch ID or a 4-digit PIN—no manual recovery codes required. Cloud Sync only backs up your vault: statement parsing and merchant matching still run 100% on-device.</li>
-  </ul>
+    <section id="how-it-works">
+      <h2>How it works</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">1</span>
+          <h3>Enter your monthly spend</h3>
+          <p>Add your typical AED spend across groceries, dining, fuel, utilities, travel, and everyday shopping.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">2</span>
+          <h3>Get the best setup</h3>
+          <p>See which card to tap at each merchant category and how splitting spend maximizes monthly caps.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">3</span>
+          <h3>Optimize what you already have</h3>
+          <p>Track rewards across your current UAE cards or compare new options before applying directly with the bank.</p>
+        </div>
+      </div>
+    </section>
 
-  <h2>3. What Leaves Your Phone</h2>
-  <ul>
-    <li>We never sell user data or run third-party ad trackers.</li>
-    <li><strong>Zero cloud AI:</strong> Statement parsing, SMS parsing, and merchant categorisation run 100% on your device using a built-in UAE merchant dictionary. No statement, transaction, or merchant name is sent to any AI service, and there is no cloud AI fallback.</li>
-    <li><strong>Anonymous category votes:</strong> Only if you correct a merchant’s category while online, the app sends one anonymous vote to our server so the shared dictionary improves: the shop name and the category you chose, plus a random per-install ID (stored only as a one-way hash). Never amounts, dates, card digits, your name or account, or any other personal info; friend and reimbursement names are never included.</li>
-    <li>Public price lookups only query the product/merchant being checked, without your wallet or balances.</li>
-  </ul>
+    <section id="story">
+      <h2>Why KashMate exists</h2>
+      <div class="story-box">
+        <p>Anyone holding two or three credit cards in the UAE knows the everyday checkout moment: standing at a supermarket or petrol station trying to remember which card actually earns the highest rate on that purchase.</p>
+        <ul class="story-list">
+          <li>Which card gives 5% on groceries versus 1% on general spend?</li>
+          <li>Has the monthly cashback cap already been reached on that card?</li>
+          <li>Is there still a minimum spend requirement left this billing cycle?</li>
+        </ul>
+        <p>Nobody opens a 25-page bank Key Facts Statement while a queue builds behind them—so most cardholders guess and quietly leave hundreds of dirhams on the table every year.</p>
+        <p><span class="story-highlight">That everyday frustration is why KashMate was created:</span> a fast, independent utility built specifically for UAE residents that turns published bank card rules into a clear answer before you tap, with zero bank logins required.</p>
+      </div>
+    </section>
 
-  <h2>4. Your Rights &amp; Data Deletion (UAE PDPL)</h2>
-  <p>In accordance with UAE Federal Decree-Law No. 45 of 2021 (PDPL), you may export your data or permanently erase all local and cloud records anytime via <strong>Settings &rarr; Reset / Delete Account &amp; Wipe Vault</strong>, or by contacting <a href="mailto:kashmate.support@gmail.com">kashmate.support@gmail.com</a>.</p>
+    <section aria-label="Sample optimizer preview">
+      <h2>Clear monthly reward estimates</h2>
+      <div class="preview-box">
+        <div class="preview-header">
+          <span class="preview-title">Sample Split Setup</span>
+          <span style="font-size:0.78rem; color:#047857; font-weight:600;">Illustrative Example</span>
+        </div>
+        <div class="preview-metric">Est. AED 385 / mo</div>
+        <div class="preview-sub">Based on AED 8,500 monthly spend across 2 UAE cards</div>
+        <div class="preview-row"><span>Groceries &amp; Supermarkets</span><strong>Card A • Cap tracked</strong></div>
+        <div class="preview-row"><span>Fuel &amp; Everyday Spend</span><strong>Card B • Tier matched</strong></div>
+        <div style="font-size:0.76rem; color:#4b5563; margin-top:8px;">*Illustrative estimate only. Actual rewards depend on bank MCC classification, minimum spend, and published T&amp;Cs.</div>
+      </div>
+    </section>
 
-  <h2>5. Informational Disclaimer (Terms of Use)</h2>
-  <p>KashMate is an informational personal-finance utility providing estimated UAE credit card cashback, CBUAE 50% Debt Burden Ratio (DBR) indicators, and 2.5% Zakat estimates based on publicly available bank Key Fact Statements. KashMate does not provide regulated financial, tax, or legal advice and does not process payments or hold funds. Always verify final terms with your issuing bank.</p>
-  <p>Merchant categories are assigned automatically on your device, without cloud AI, and can be wrong. Please review them, as they affect your cashback estimates.</p>
+    <section id="features">
+      <h2>Built for everyday dirham decisions</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Multi-Card Split Strategy</h3>
+          <p>Combine two or more UAE credit cards so each category routes to your highest-earning card without hitting low caps early.</p>
+        </div>
+        <div class="card">
+          <h3>Wallet &amp; Monthly Cap Tracking</h3>
+          <p>Monitor monthly cashback caps, minimum spend thresholds, and points valuations across your personal card wallet.</p>
+        </div>
+        <div class="card">
+          <h3>Which Card to Tap</h3>
+          <p>Check the best card before paying at UAE supermarkets, petrol stations, restaurants, telecoms, and government portals.</p>
+        </div>
+        <div class="card">
+          <h3>Goal &amp; DBR Planner</h3>
+          <p>Plan big purchases, estimate Debt Burden Ratio (DBR) headroom, and stay on top of card benefits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>Is KashMate free to use?</summary>
+        <p>Yes. Core card comparison, wallet cap tracking, and which-card-to-tap recommendations are free to use.</p>
+      </details>
+      <details>
+        <summary>Do I need to sign in or link my bank account?</summary>
+        <p>No bank logins are ever required. You can use KashMate without connecting any bank credentials.</p>
+      </details>
+      <details>
+        <summary>What data is stored?</summary>
+        <p>Your card selections, spend inputs, and preferences stay on your device unless you choose to export or back them up. See our <a href="/privacy.html">Privacy Policy</a> for full details.</p>
+      </details>
+      <details>
+        <summary>Which UAE credit cards are covered?</summary>
+        <p>KashMate covers major UAE cashback and rewards credit cards across leading local banks, updated regularly from published bank Key Facts Statements (KFS).</p>
+      </details>
+      <details>
+        <summary>Are the cashback and points figures guaranteed?</summary>
+        <p>No. All figures are estimates calculated from published bank terms. Final rewards depend on merchant category codes (MCC), billing cycle dates, and your bank's official terms.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Use</a>
+        <a href="/delete-account.html">Delete Data / Account</a>
+        <a href="mailto:support@kashmate.ae">support@kashmate.ae</a>
+      </div>
+      <p class="disclaimer">
+        KashMate UAE is an independent software tool and is not affiliated with, endorsed by, or sponsored by any bank or financial institution. Information and reward calculations are estimates based on published bank terms and do not constitute financial advice.
+      </p>
+    </div>
+  </footer>
 </body>
 </html>
